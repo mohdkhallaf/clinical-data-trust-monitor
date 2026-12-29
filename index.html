@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Data Trust &amp; Critical Value Monitor</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131926;
+      --surface-hover: #1a2234;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-high { background: rgba(34, 197, 94, 0.14); color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
+    .badge-med  { background: rgba(245, 158, 11, 0.14); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-low  { background: rgba(239, 68, 68, 0.14); color: var(--red);   border-color: rgba(239, 68, 68, 0.35); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.9rem; font-weight: 700; margin: 8px 0 4px; }
+    .kpi-sub { color: var(--muted); font-size: 0.82rem; }
+
+    .section-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    select, input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:hover td { background: var(--surface-hover); }
+
+    .sev-high { color: var(--red); font-weight: 700; }
+    .sev-low { color: var(--amber); font-weight: 700; }
+
+    .bar-bg {
+      background: var(--bg);
+      border-radius: 999px;
+      height: 8px;
+      width: 100%;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.crit { background: var(--red); }
+
+    .error-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    code {
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Clinical Data Trust &amp; Critical Value Monitor</h1>
+        <p>Auditing completeness, critical lab thresholds, and KPI ownership before decisions are made.</p>
+      </div>
+      <div id="confidence-badge" class="badge badge-med">Loading status…</div>
+    </header>
+
+    <div id="error-banner" class="error-banner">
+      Could not load <code>data/audit_summary.json</code>. Run <code>python3 src/generate_data.py</code> and <code>python3 src/audit_engine.py</code>, then serve this folder via a local server (e.g., <code>python3 -m http.server 8000</code>) or GitHub Pages.
+    </div>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab-btn active" data-tab="summary">Executive Trust Summary</button>
+      <button class="tab-btn" data-tab="critical">Critical Values Queue</button>
+      <button class="tab-btn" data-tab="definitions">Missing Data &amp; KPI Definitions</button>
+    </nav>
+
+    <!-- TAB 1: Executive Trust Summary -->
+    <section id="tab-summary" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Total Records Audited</div>
+          <div id="kpi-total" class="kpi-value">--</div>
+          <div class="kpi-sub">Across 6 regional facilities</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Dataset Trust Score</div>
+          <div id="kpi-trust" class="kpi-value">--%</div>
+          <div id="kpi-complete" class="kpi-sub">-- complete records</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Critical Alerts Flagged</div>
+          <div id="kpi-critical" class="kpi-value">--</div>
+          <div class="kpi-sub">Exceeding clinical thresholds</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Governance Owner</div>
+          <div id="kpi-owner" class="kpi-value" style="font-size:1.15rem; margin-top:12px;">--</div>
+          <div id="kpi-refresh" class="kpi-sub">Refresh: --</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Facility Data Quality &amp; Critical Alerts Breakdown</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Facility</th>
+                <th>Total Records</th>
+                <th>Critical Alerts</th>
+                <th>Missing Any Field (%)</th>
+                <th style="width: 220px;">Completeness</th>
+              </tr>
+            </thead>
+            <tbody id="facility-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Critical Values Queue -->
+    <section id="tab-critical" class="tab-panel">
+      <div class="card">
+        <div class="section-title">Critical Values Queue (Top 100 Most Recent)</div>
+        <div class="controls">
+          <select id="filter-facility">
+            <option value="ALL">All Facilities</option>
+          </select>
+          <select id="filter-severity">
+            <option value="ALL">All Severities</option>
+            <option value="CRITICAL HIGH">CRITICAL HIGH</option>
+            <option value="CRITICAL LOW">CRITICAL LOW</option>
+          </select>
+          <input id="filter-search" type="text" placeholder="Search patient ID or test…" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Patient ID</th>
+                <th>Facility</th>
+                <th>Test</th>
+                <th>Result</th>
+                <th>Severity</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody id="critical-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Missing Data & KPI Definitions -->
+    <section id="tab-definitions" class="tab-panel">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="section-title">Missing Data Impact Audit</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Required Field</th>
+                <th>Missing Count</th>
+                <th>Missing %</th>
+                <th>Business / Clinical Impact</th>
+              </tr>
+            </thead>
+            <tbody id="missing-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">KPI Definitions &amp; Governance Registry</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>KPI / Rule</th>
+                <th>Formula / Threshold</th>
+                <th>Data Source</th>
+                <th>Refresh</th>
+                <th>Owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dataset Trust Score</strong></td>
+                <td><code>(Complete Records / Total Records) × 100</code></td>
+                <td><code>clinical_labs_sample.csv</code></td>
+                <td>Daily (06:00 EET)</td>
+                <td>Clinical Data Quality Lead</td>
+              </tr>
+              <tr>
+                <td><strong>Critical Potassium</strong></td>
+                <td><code>&lt; 2.8</code> or <code>&gt; 6.0 mmol/L</code></td>
+                <td>Lab QA Feed</td>
+                <td>Daily (06:00 EET)</td>
+                <td>Lab QA Team</td>
+              </tr>
+              <tr>
+                <td><strong>Critical Hemoglobin</strong></td>
+                <td><code>&lt; 7.0</code> or <code>&gt; 18.5 g/dL</code></td>
+                <td>Hematology Feed</td>
+                <td>Daily (06:00 EET)</td>
+                <td>Hematology Team</td>
+              </tr>
+              <tr>
+                <td><strong>Critical Glucose</strong></td>
+                <td><code>&lt; 50.0</code> or <code>&gt; 450.0 mg/dL</code></td>
+                <td>Endocrine Feed</td>
+                <td>Daily (06:00 EET)</td>
+                <td>Endocrine QA</td>
+              </tr>
+              <tr>
+                <td><strong>Critical Troponin</strong></td>
+                <td><code>&gt; 0.04 ng/mL</code></td>
+                <td>Cardiology Ops Feed</td>
+                <td>Daily (06:00 EET)</td>
+                <td>Cardiology Ops</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built for trustworthy, governed healthcare analytics.</span>
+      <span>Source: <code>data/audit_summary.json</code></span>
+    </footer>
+  </div>
+
+  <script>
+    let allCriticalAlerts = [];
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    function setBadge(label) {
+      const el = document.getElementById("confidence-badge");
+      el.textContent = label;
+      el.className = "badge " + (
+        label.includes("High") ? "badge-high" :
+        label.includes("Medium") ? "badge-med" : "badge-low"
+      );
+    }
+
+    function renderCriticalTable() {
+      const fac = document.getElementById("filter-facility").value;
+      const sev = document.getElementById("filter-severity").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+
+      const filtered = allCriticalAlerts.filter((row) => {
+        if (fac !== "ALL" && row.facility !== fac) return false;
+        if (sev !== "ALL" && row.severity !== sev) return false;
+        if (q && !`${row.patient_id} ${row.test_name}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("critical-tbody");
+      tbody.innerHTML = filtered.length
+        ? filtered.map((r) => `
+            <tr>
+              <td>${r.encounter_date}</td>
+              <td><code>${r.patient_id}</code></td>
+              <td>${r.facility}</td>
+              <td>${r.test_name}</td>
+              <td><strong>${r.result_value}</strong> ${r.unit}</td>
+              <td class="${r.severity === "CRITICAL HIGH" ? "sev-high" : "sev-low"}">${r.severity}</td>
+              <td>${r.owner}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7" style="color: var(--muted); text-align:center;">No matching critical alerts.</td></tr>`;
+    }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch("data/audit_summary.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        // Tab 1 KPIs
+        const kpi = data.kpi_overview;
+        document.getElementById("kpi-total").textContent = kpi.total_records.toLocaleString();
+        document.getElementById("kpi-trust").textContent = `${kpi.trust_score_pct}%`;
+        document.getElementById("kpi-complete").textContent = `${kpi.complete_records.toLocaleString()} complete records`;
+        document.getElementById("kpi-critical").textContent = kpi.total_critical_alerts.toLocaleString();
+        document.getElementById("kpi-owner").textContent = kpi.governance_owner;
+        document.getElementById("kpi-refresh").textContent = `Refresh: ${kpi.data_refresh_schedule}`;
+        setBadge(kpi.confidence_badge);
+
+        // Facility Breakdown
+        const facSelect = document.getElementById("filter-facility");
+        const facRows = Object.entries(data.facility_breakdown).map(([name, s]) => {
+          const opt = document.createElement("option");
+          opt.value = name;
+          opt.textContent = name;
+          facSelect.appendChild(opt);
+
+          const completePct = Math.max(0, (100 - s.missing_pct)).toFixed(1);
+          const barClass = completePct < 80 ? "crit" : completePct < 90 ? "warn" : "";
+          return `
+            <tr>
+              <td><strong>${name}</strong></td>
+              <td>${s.total}</td>
+              <td class="${s.critical_alerts > 0 ? "sev-high" : ""}">${s.critical_alerts}</td>
+              <td>${s.missing_pct}%</td>
+              <td>
+                <div style="font-size:0.78rem; color:var(--muted);">${completePct}% complete</div>
+                <div class="bar-bg"><div class="bar-fill ${barClass}" style="width:${completePct}%"></div></div>
+              </td>
+            </tr>
+          `;
+        });
+        document.getElementById("facility-tbody").innerHTML = facRows.join("");
+
+        // Tab 2 Critical Queue
+        allCriticalAlerts = data.critical_alerts_queue || [];
+        renderCriticalTable();
+        document.getElementById("filter-facility").addEventListener("change", renderCriticalTable);
+        document.getElementById("filter-severity").addEventListener("change", renderCriticalTable);
+        document.getElementById("filter-search").addEventListener("input", renderCriticalTable);
+
+        // Tab 3 Missing Data Audit
+        const missingRows = Object.entries(data.missing_data_audit).map(([field, m]) => `
+          <tr>
+            <td><code>${field}</code></td>
+            <td>${m.missing_count}</td>
+            <td class="${m.missing_pct > 5 ? "sev-low" : ""}">${m.missing_pct}%</td>
+            <td>${m.business_impact}</td>
+          </tr>
+        `);
+        document.getElementById("missing-tbody").innerHTML = missingRows.join("");
+      } catch (err) {
+        document.getElementById("error-banner").style.display = "block";
+        setBadge("Data Unavailable");
+        console.error(err);
+      }
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

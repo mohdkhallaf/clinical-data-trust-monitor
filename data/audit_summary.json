@@ -1,0 +1,392 @@
+{
+  "kpi_overview": {
+    "total_records": 1200,
+    "complete_records": 1005,
+    "trust_score_pct": 83.8,
+    "confidence_badge": "Medium Confidence",
+    "total_critical_alerts": 33,
+    "data_refresh_schedule": "Daily (06:00 EET)",
+    "governance_owner": "Clinical Data Quality Lead"
+  },
+  "missing_data_audit": {
+    "result_value": {
+      "missing_count": 76,
+      "missing_pct": 6.33,
+      "business_impact": "Blocks clinical decision"
+    },
+    "unit": {
+      "missing_count": 35,
+      "missing_pct": 2.92,
+      "business_impact": "Risk of unit-mismatch error"
+    },
+    "diagnosis_code": {
+      "missing_count": 99,
+      "missing_pct": 8.25,
+      "business_impact": "Breaks DRG/case-mix accuracy"
+    }
+  },
+  "facility_breakdown": {
+    "Aswan": {
+      "total": 209,
+      "critical_alerts": 8,
+      "missing_pct": 15.79
+    },
+    "Ismailia": {
+      "total": 200,
+      "critical_alerts": 4,
+      "missing_pct": 18.0
+    },
+    "Luxor": {
+      "total": 208,
+      "critical_alerts": 7,
+      "missing_pct": 12.98
+    },
+    "Port Said": {
+      "total": 194,
+      "critical_alerts": 9,
+      "missing_pct": 16.49
+    },
+    "South Sinai": {
+      "total": 194,
+      "critical_alerts": 1,
+      "missing_pct": 17.01
+    },
+    "Suez": {
+      "total": 195,
+      "critical_alerts": 4,
+      "missing_pct": 17.44
+    }
+  },
+  "critical_alerts_queue": [
+    {
+      "patient_id": "P-1326",
+      "encounter_date": "2026-12-28",
+      "facility": "Aswan",
+      "test_name": "Hemoglobin",
+      "result_value": 19.09,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1362",
+      "encounter_date": "2026-12-24",
+      "facility": "Ismailia",
+      "test_name": "Potassium",
+      "result_value": 6.11,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1234",
+      "encounter_date": "2026-12-18",
+      "facility": "Ismailia",
+      "test_name": "Potassium",
+      "result_value": 2.61,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-2096",
+      "encounter_date": "2026-12-18",
+      "facility": "Luxor",
+      "test_name": "Potassium",
+      "result_value": 6.38,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-2099",
+      "encounter_date": "2026-12-16",
+      "facility": "Port Said",
+      "test_name": "Troponin",
+      "result_value": 0.1,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1057",
+      "encounter_date": "2026-12-15",
+      "facility": "Luxor",
+      "test_name": "Troponin",
+      "result_value": 0.07,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1924",
+      "encounter_date": "2026-12-14",
+      "facility": "Aswan",
+      "test_name": "Hemoglobin",
+      "result_value": 18.54,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1940",
+      "encounter_date": "2026-12-13",
+      "facility": "Aswan",
+      "test_name": "Hemoglobin",
+      "result_value": 18.96,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-2058",
+      "encounter_date": "2026-12-13",
+      "facility": "Port Said",
+      "test_name": "Hemoglobin",
+      "result_value": 6.6,
+      "unit": "g/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1330",
+      "encounter_date": "2026-12-12",
+      "facility": "Aswan",
+      "test_name": "Hemoglobin",
+      "result_value": 19.02,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1590",
+      "encounter_date": "2026-12-11",
+      "facility": "Aswan",
+      "test_name": "Troponin",
+      "result_value": 0.11,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-2164",
+      "encounter_date": "2026-12-11",
+      "facility": "Luxor",
+      "test_name": "Potassium",
+      "result_value": 2.62,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1384",
+      "encounter_date": "2026-12-09",
+      "facility": "South Sinai",
+      "test_name": "Hemoglobin",
+      "result_value": 18.76,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-2104",
+      "encounter_date": "2026-12-05",
+      "facility": "Suez",
+      "test_name": "Glucose",
+      "result_value": 43.56,
+      "unit": "mg/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Endocrine QA"
+    },
+    {
+      "patient_id": "P-1999",
+      "encounter_date": "2026-12-02",
+      "facility": "Port Said",
+      "test_name": "Hemoglobin",
+      "result_value": 19.49,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1720",
+      "encounter_date": "2026-12-01",
+      "facility": "Luxor",
+      "test_name": "Troponin",
+      "result_value": 0.1,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1190",
+      "encounter_date": "2026-11-29",
+      "facility": "Ismailia",
+      "test_name": "Troponin",
+      "result_value": 0.16,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1256",
+      "encounter_date": "2026-11-28",
+      "facility": "Luxor",
+      "test_name": "Troponin",
+      "result_value": 0.08,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1890",
+      "encounter_date": "2026-11-27",
+      "facility": "Port Said",
+      "test_name": "Potassium",
+      "result_value": 6.34,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1283",
+      "encounter_date": "2026-11-24",
+      "facility": "Port Said",
+      "test_name": "Potassium",
+      "result_value": 2.61,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1666",
+      "encounter_date": "2026-11-24",
+      "facility": "Luxor",
+      "test_name": "Potassium",
+      "result_value": 2.61,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1826",
+      "encounter_date": "2026-11-24",
+      "facility": "Suez",
+      "test_name": "Potassium",
+      "result_value": 2.61,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1560",
+      "encounter_date": "2026-11-22",
+      "facility": "Port Said",
+      "test_name": "Hemoglobin",
+      "result_value": 19.25,
+      "unit": "g/dL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1045",
+      "encounter_date": "2026-11-20",
+      "facility": "Suez",
+      "test_name": "Hemoglobin",
+      "result_value": 6.74,
+      "unit": "g/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Hematology Team"
+    },
+    {
+      "patient_id": "P-1090",
+      "encounter_date": "2026-11-19",
+      "facility": "Aswan",
+      "test_name": "Troponin",
+      "result_value": 0.07,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1717",
+      "encounter_date": "2026-11-17",
+      "facility": "Ismailia",
+      "test_name": "Troponin",
+      "result_value": 0.14,
+      "unit": "ng/mL",
+      "severity": "CRITICAL HIGH",
+      "owner": "Cardiology Ops"
+    },
+    {
+      "patient_id": "P-1130",
+      "encounter_date": "2026-11-14",
+      "facility": "Aswan",
+      "test_name": "Potassium",
+      "result_value": 6.04,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1047",
+      "encounter_date": "2026-11-12",
+      "facility": "Luxor",
+      "test_name": "Glucose",
+      "result_value": 48.26,
+      "unit": "mg/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Endocrine QA"
+    },
+    {
+      "patient_id": "P-1382",
+      "encounter_date": "2026-11-05",
+      "facility": "Port Said",
+      "test_name": "Glucose",
+      "result_value": 44.74,
+      "unit": "mg/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Endocrine QA"
+    },
+    {
+      "patient_id": "P-1930",
+      "encounter_date": "2026-11-05",
+      "facility": "Aswan",
+      "test_name": "Potassium",
+      "result_value": 2.61,
+      "unit": "mmol/L",
+      "severity": "CRITICAL LOW",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1277",
+      "encounter_date": "2026-11-03",
+      "facility": "Suez",
+      "test_name": "Glucose",
+      "result_value": 44.18,
+      "unit": "mg/dL",
+      "severity": "CRITICAL LOW",
+      "owner": "Endocrine QA"
+    },
+    {
+      "patient_id": "P-1477",
+      "encounter_date": "2026-11-03",
+      "facility": "Port Said",
+      "test_name": "Potassium",
+      "result_value": 6.29,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    },
+    {
+      "patient_id": "P-1689",
+      "encounter_date": "2026-11-03",
+      "facility": "Port Said",
+      "test_name": "Potassium",
+      "result_value": 6.18,
+      "unit": "mmol/L",
+      "severity": "CRITICAL HIGH",
+      "owner": "Lab QA Team"
+    }
+  ]
+}
